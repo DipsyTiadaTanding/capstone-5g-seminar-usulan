@@ -29,7 +29,7 @@ Batas waktu dari panitia belum diketahui. Rencana di bawah sekitar 19 menit. Bil
 | 17 | Fungsi core network | Dipa | 0:35 |
 | 18 | Base station (gNB) | Albert | 0:35 |
 | 19 | SDR | Albert | 0:40 |
-| 20 | Spektrum | Albert | 0:30 |
+| 20 | Spektrum | Albert | 0:35 |
 | 21 | Virtualisasi | Dipa | 0:25 |
 | 22 | Registrasi dan sesi data | Dipa | 0:45 |
 | 23 | Evaluasi kinerja | Albert | 0:40 |
@@ -48,7 +48,7 @@ Batas waktu dari panitia belum diketahui. Rencana di bawah sekitar 19 menit. Bil
 | 36 | Jadwal | Dipa | 0:20 |
 | 37 | Penutup | Dipa | 0:15 |
 
-Perkiraan total: Dipa 7:35, Wahyu 6:20, Albert 5:10.
+Perkiraan total: Dipa 7:35, Wahyu 6:20, Albert 5:15.
 
 ## 2. Aturan menjawab
 
@@ -285,7 +285,7 @@ Base station menghubungkan smartphone ke core network dan mengatur jadwal pengir
 SDR adalah radio yang fungsinya diatur lewat software. Perangkat kerasnya hanya mengubah sinyal radio menjadi data digital, lalu seluruh pengolahan 5G dikerjakan software di PC. Karena itu satu perangkat bisa dipakai di banyak pita dan biayanya terjangkau untuk riset.
 
 **Slide 20, Spektrum (Albert)**
-Frekuensi 5G dibagi dua. FR1 di bawah sekitar 7 GHz, jangkauannya luas dan didukung kebanyakan smartphone. FR2 atau mmWave di atas 24 GHz, kapasitasnya besar tetapi jangkauannya pendek. Di antaranya, pita mid-band sekitar 3,5 GHz menjadi pita utama 5G di banyak negara. Untuk riset nonkomersial, izin spektrum bisa diajukan tersendiri.
+Spektrum 5G dibagi tiga. Low-band di bawah 1 GHz jangkauannya paling luas tetapi kapasitasnya kecil. High-band atau mmWave di atas 24 GHz kapasitasnya sangat besar tetapi jangkauannya pendek. Mid-band di antaranya menyeimbangkan keduanya. Low-band dan mid-band disebut FR1, high-band disebut FR2. Pita yang kami pilih dibahas di BAB III.
 
 **Slide 21, Virtualisasi (Dipa)**
 Virtualisasi membagi satu server fisik menjadi beberapa mesin virtual. Core network dan server ukur bisa dijalankan di VM, sehingga hemat perangkat keras dan mudah dicadangkan. Radio tidak bisa di VM karena SDR harus tersambung langsung ke PC lewat USB.

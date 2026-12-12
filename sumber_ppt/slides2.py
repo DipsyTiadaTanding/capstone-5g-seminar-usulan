@@ -8,7 +8,7 @@ def box(s,x,y,w,h,a_,b_='',f=WHITE,st=BLUE,c=INK,sz=20):
 # 16 SA vs NSA
 s=new().head('BAB II · ARSITEKTUR 5G','5G Standalone memperlihatkan seluruh prosedur 5G, NSA tidak')
 with s.g('sa',64,180,710,370):
-    s.r(64,180,710,370,PALE); s.t(88,192,'Standalone (SA), dipilih',24,b=True,c=BLUE)
+    s.r(64,180,710,370,PALE); s.t(88,192,'Standalone (SA)',24,b=True,c=BLUE)
     for i,n in enumerate(['NRF','AUSF','UDM','UDR']): box(s,88+i*176,246,132,48,n,sz=18)
     s.l(154,318,682,318,BLUE,2)
     for i in range(4): s.l(154+i*176,294,154+i*176,318,BLUE,2)
@@ -64,20 +64,23 @@ with s.g('sifat',64,390,1152,190):
 with s.g('catatan',64,592,1152,70):
     s.r(64,596,6,60,GOLD); s.t(88,596,'SDR sudah banyak dipakai dalam penelitian jaringan 5G open-source.\nDiolah dari Analog Devices (n.d.).',20,lh=1.4)
 
-# 19 spektrum (umum)
-s=new().head('BAB II · SPEKTRUM','5G memakai dua rentang frekuensi: FR1 dan FR2')
+# 19 spektrum (teori umum, tanpa pilihan)
+s=new().head('BAB II · SPEKTRUM','Spektrum 5G terbagi menjadi low-band, mid-band, dan high-band')
 def fx(f): return 100+(math.log10(f)-math.log10(100))/(math.log10(100000)-math.log10(100))*1080
-with s.g('spektrum',64,160,1152,330):
-    s.r(round(fx(410)),300,round(fx(7125)-fx(410)),64,'#C9D4F8'); s.t(round(fx(410))+16,316,'FR1: 410 MHz – 7,125 GHz',21,b=True,c=BLUE)
-    s.r(round(fx(24250)),300,round(fx(71000)-fx(24250)),64,'#E3E7EE'); s.t(round(fx(24250)),264,'FR2: 24,25 – 71 GHz',21,b=True,c=INK)
-    a0,a1=fx(3300),fx(3800); m=round((a0+a1)/2); s.r(round(a0-3),250,round(a1-a0+6),164,BLUE); s.t(m,170,'Mid-band',30,b=True,c=BLUE,a='middle'); s.t(m,212,'sekitar 3,5 GHz',18,b=True,c=BLUE,a='middle')
-    s.l(100,414,1180,414,INK,2)
+with s.g('spektrum',64,150,1152,250):
+    for f0,f1,n,c_ in [(410,1000,'Low-band','#DCE3FA'),(1000,6000,'Mid-band','#A9B8EC'),(24250,71000,'High-band','#6F86DB')]:
+        x0,x1=round(fx(f0)),round(fx(f1)); s.r(x0,250,x1-x0,60,c_); s.t((x0+x1)/2,264,n,20,b=True,c=INK if c_!='#6F86DB' else WHITE,a='middle')
+    for f0,f1,n in [(410,7125,'FR1: 410 MHz – 7,125 GHz'),(24250,71000,'FR2: 24,25 – 71 GHz')]:
+        x0,x1=round(fx(f0)),round(fx(f1)); s.l(x0,226,x1,226,INK,2); s.l(x0,218,x0,234,INK,2); s.l(x1,218,x1,234,INK,2); s.t((x0+x1)/2,186,n,18,b=True,c=GREY,a='middle')
+    s.l(100,330,1180,330,INK,2)
     for f,n in [(100,'100 MHz'),(1000,'1 GHz'),(10000,'10 GHz'),(100000,'100 GHz')]:
-        x=round(fx(f)); s.l(x,414,x,424,INK,2); s.t(x,428,n,17,c=GREY,a='middle' if f not in (100,100000) else ('start' if f==100 else 'end'))
-with s.g('alasan',64,510,1152,150):
-    for k,(a_,b_) in enumerate([('FR1 (sub-6 GHz)','Jangkauan luas, didukung sebagian besar smartphone 5G'),('FR2 (mmWave)','Kapasitas besar, jangkauan pendek, perangkat lebih mahal'),('Mid-band 3,5 GHz','Pita utama 5G di banyak negara')]):
-        x=64+k*400; s.l(x,514,x+352,514,BLUE if k==2 else INK,4 if k==2 else 2); s.t(x,528,a_,24,b=True,c=BLUE); s.t(x,566,b_,20,w=350,c=GREY)
-    s.t(64,640,'Sumber: 3GPP (2026e). Riset nonkomersial dapat memperoleh izin spektrum tersendiri (Permenkominfo Nomor 7 Tahun 2021).',16,c=GREY)
+        x=round(fx(f)); s.l(x,330,x,340,INK,2); s.t(x,346,n,17,c=GREY,a='middle' if f not in (100,100000) else ('start' if f==100 else 'end'))
+with s.g('sifat',64,400,1152,214):
+    for k,(a_,r_,b_) in enumerate([('Low-band','di bawah 1 GHz','Jangkauan paling luas dan mudah menembus gedung, tetapi kanalnya sempit sehingga kapasitas kecil'),('Mid-band','sekitar 1 – 6 GHz','Kompromi jangkauan dan kapasitas; kanal bisa puluhan hingga 100 MHz'),('High-band (mmWave)','24 GHz ke atas','Kapasitas sangat besar, tetapi jangkauan pendek dan mudah terhalang')]):
+        x=64+k*400; s.l(x,404,x+352,404,INK,2); s.t(x,418,a_,24,b=True,c=BLUE); s.t(x,452,r_,18,b=True,c=GREY); s.t(x,482,b_,19,w=350,c=GREY)
+with s.g('ket',64,618,1152,46):
+    s.t(64,620,'Makin tinggi frekuensi, makin lebar kanal yang tersedia tetapi makin pendek jangkauannya. Sumber: 3GPP (2026e).',17,c=GREY)
+    s.t(64,646,'Riset nonkomersial dapat memperoleh izin spektrum tersendiri (Permenkominfo Nomor 7 Tahun 2021).',15,c=GREY)
 
 # 20 virtualisasi
 s=new().head('BAB II · VIRTUALISASI','Virtualisasi menjalankan beberapa server di satu mesin fisik')
@@ -165,7 +168,7 @@ with s.g('dot',64,160,1152,486):
         s.l(sx(alt[-1][1]),y,sx(v),y,'#A9B8EC',3)
         for n,av in alt: s.c(sx(av),y,9,WHITE,GREY,3); s.t(sx(av),y+12,f'{n} {av}',15 if n!='OAI CN5G' else 14,c=GREY,a='middle')
         s.c(sx(v),y,17,BLUE); s.t(sx(v)+26,y-16,str(v),24,b=True,c=BLUE)
-with s.g('ket',64,648,1152,26): s.t(64,650,'Skor maksimum 500, penilaian tim dari studi literatur dan dokumentasi resmi tiap komponen.',15,c=GREY)
+with s.g('ket',64,648,1152,26): s.t(64,650,'Skor maksimum 500 dari studi literatur dan dokumentasi resmi. Contoh: n78 unggul karena termasuk mid-band dan didukung SDR serta smartphone 5G.',15,c=GREY)
 s.notes='[Dipa] SA: seluruh prosedur 5G tanpa jangkar 4G. Open5GS: dokumentasi lengkap dan ringan. srsRAN: log jelas, YAML, dukungan UHD matang. LibreSDR: AD9361 sama dengan B210, harga jauh lebih rendah. n78: didukung SDR dan smartphone. Nilai adalah penilaian tim, dikonfirmasi pada B-200.'
 
 # SDR terpilih
