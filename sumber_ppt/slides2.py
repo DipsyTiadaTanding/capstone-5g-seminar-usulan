@@ -42,52 +42,55 @@ with s.g('src',64,640,600,30): s.t(64,640,'Sumber: diolah dari 3GPP (2026a)',15,
 
 # gNB (tambahan Albert, Subbab 2.2.3)
 s=new().head('BAB II · BASE STATION (gNB)','Base station mengatur pemakaian radio setiap smartphone')
-s.tbl('gnb',72,140,[(230,'Konsep'),(600,'Penjelasan'),(306,'Rencana kami')],[
-['Tugas gNB','Menghubungkan smartphone ke core network dan mengatur jadwal pengiriman data','Software base station di PC lab'],
+s.tbl('gnb',72,140,[(230,'Konsep'),(600,'Penjelasan'),(306,'Contoh nilai')],[
+['Tugas gNB','Menghubungkan smartphone ke core network dan mengatur jadwal pengiriman data','Bisa berupa software di PC'],
 ['Jarak subcarrier','15 kHz × 2 pangkat μ. Makin lebar jaraknya, makin pendek slot waktunya','30 kHz (μ = 1)'],
 ['Resource block','Satuan pembagian frekuensi, berisi 12 subcarrier','51 RB pada 20 MHz'],
-['TDD','Downlink dan uplink bergantian di kanal yang sama','Dominan downlink (70%)'],
+['TDD','Downlink dan uplink bergantian di kanal yang sama','Porsi downlink lebih besar'],
 ['Modulasi','Makin baik sinyal, makin banyak bit per simbol','64-QAM (6 bit), 256-QAM (8 bit)']],20,86)
 with s.g('sumber',64,632,1152,30): s.t(64,634,'Sumber: 3GPP (2026e, 2026f)',15,c=GREY)
 
-# 18 SDR
-s=new().head('BAB II · SOFTWARE-DEFINED RADIO','SDR menjangkau pita 5G dengan harga terjangkau')
-with s.g('foto',64,180,640,400):
-    s.im('libresdr.png',64,180,640,350); s.t(64,542,'Contoh papan SDR USB. Sumber: Analog Devices (n.d.)',15,c=GREY)
-with s.g('spek',752,180,464,400):
-    for i,(a_,b_) in enumerate([('70 MHz – 6 GHz','rentang frekuensi, mencakup pita 5G n78'),('56 MHz','lebar pita maksimum, kami memakai 20 MHz'),('2 TX, 2 RX','dua kanal kirim dan dua kanal terima'),('USB 3.0','langsung tersambung ke PC lab')]):
-        y=182+i*98; s.l(752,y,1216,y,INK if i==0 else LINE,2); s.t(752,y+8,a_,32,b=True,c=BLUE); s.t(752,y+56,b_,19,c=GREY)
+# 18 SDR (umum)
+s=new().head('BAB II · SOFTWARE-DEFINED RADIO','SDR adalah radio yang fungsinya diatur oleh software')
+with s.g('alir',64,170,1152,200):
+    B=[('Antena','kirim dan terima'),('RF front-end','penguat dan filter'),('ADC / DAC','analog ↔ digital'),('FPGA','olah sinyal awal'),('PC','software base station')]
+    for k,(a_,b_) in enumerate(B):
+        x=64+k*236; box(s,x,200,196,104,a_,b_,f=BLUE if k==4 else WHITE,c=WHITE if k==4 else INK)
+        if k<4: s.l(x+200,252,x+232,252,BLUE,3,arr=True)
+    s.t(64,322,'Bagian kiri adalah perangkat keras radio; semua pengolahan sinyal 5G dikerjakan software di PC.',19,c=GREY)
+with s.g('sifat',64,390,1152,190):
+    for k,(a_,b_) in enumerate([('Frekuensi fleksibel','Satu perangkat bisa dipakai di banyak pita, cukup diatur lewat software'),('Lebar pita dapat diatur','Menyesuaikan lebar kanal 5G yang dipakai'),('Terjangkau untuk riset','Fungsi radio diubah tanpa mengganti perangkat keras')]):
+        x=64+k*400; s.l(x,394,x+352,394,BLUE if k==0 else INK,4 if k==0 else 2); s.t(x,408,a_,24,b=True,c=BLUE); s.t(x,446,b_,20,w=350,c=GREY)
 with s.g('catatan',64,592,1152,70):
-    s.r(64,596,6,60,GOLD); s.t(88,596,'SDR USB sejenis sudah banyak dipakai dalam penelitian jaringan 5G open-source.\nPerangkat diuji lebih dulu sebelum dipakai di jaringan.',20,lh=1.4)
-s.notes='[Albert] LibreSDR meniru desain USRP B210 dengan transceiver yang sama (AD9361). Belum ada datasheet resmi; sumber terdekat adalah panduan penjual. Image FPGA khusus B220 Mini dinamai usrp_b210_fpga.bin lalu dicek dengan uhd_usrp_probe. B210 Mini dan B220 Mini berbeda: XC7A100T + AD9363 vs XC7A200T + AD9361.'
+    s.r(64,596,6,60,GOLD); s.t(88,596,'SDR sudah banyak dipakai dalam penelitian jaringan 5G open-source.\nDiolah dari Analog Devices (n.d.).',20,lh=1.4)
 
-# 19 spektrum
-s=new().head('BAB II · SPEKTRUM','Kami memakai pita 5G n78 di frekuensi 3,5 GHz')
-def fx(f): return 100+(math.log10(f)-math.log10(50))/(math.log10(10000)-math.log10(50))*1080
+# 19 spektrum (umum)
+s=new().head('BAB II · SPEKTRUM','5G memakai dua rentang frekuensi: FR1 dan FR2')
+def fx(f): return 100+(math.log10(f)-math.log10(100))/(math.log10(100000)-math.log10(100))*1080
 with s.g('spektrum',64,160,1152,330):
-    s.r(round(fx(70)),300,round(fx(6000)-fx(70)),64,'#C9D4F8'); s.t(round(fx(70))+20,316,'Jangkauan SDR: 70 MHz – 6 GHz',22,b=True,c=BLUE)
-    a0,a1=fx(3300),fx(3800); m=round((a0+a1)/2); s.r(round(a0-3),250,round(a1-a0+6),164,BLUE); s.t(m,170,'n78',34,b=True,c=BLUE,a='middle'); s.t(m,216,'3,3 – 3,8 GHz',18,b=True,c=BLUE,a='middle')
+    s.r(round(fx(410)),300,round(fx(7125)-fx(410)),64,'#C9D4F8'); s.t(round(fx(410))+16,316,'FR1: 410 MHz – 7,125 GHz',21,b=True,c=BLUE)
+    s.r(round(fx(24250)),300,round(fx(71000)-fx(24250)),64,'#E3E7EE'); s.t(round(fx(24250)),264,'FR2: 24,25 – 71 GHz',21,b=True,c=INK)
+    a0,a1=fx(3300),fx(3800); m=round((a0+a1)/2); s.r(round(a0-3),250,round(a1-a0+6),164,BLUE); s.t(m,170,'Mid-band',30,b=True,c=BLUE,a='middle'); s.t(m,212,'sekitar 3,5 GHz',18,b=True,c=BLUE,a='middle')
     s.l(100,414,1180,414,INK,2)
-    for f,n in [(100,'100 MHz'),(1000,'1 GHz'),(10000,'10 GHz')]:
-        x=round(fx(f)); s.l(x,414,x,424,INK,2); s.t(x,428,n,17,c=GREY,a='middle')
+    for f,n in [(100,'100 MHz'),(1000,'1 GHz'),(10000,'10 GHz'),(100000,'100 GHz')]:
+        x=round(fx(f)); s.l(x,414,x,424,INK,2); s.t(x,428,n,17,c=GREY,a='middle' if f not in (100,100000) else ('start' if f==100 else 'end'))
 with s.g('alasan',64,510,1152,150):
-    for i,(a_,b_) in enumerate([('3540 MHz','frekuensi tengah, lebar pita 20 MHz'),('Didukung','oleh SDR dan smartphone 5G'),('Dalam ruangan','daya pancar rendah, izin dikonfirmasi ke pembimbing')]):
-        x=64+i*400; s.l(x,514,x+352,514,BLUE if i==0 else INK,4 if i==0 else 2); s.t(x,528,a_,26,b=True,c=BLUE); s.t(x,568,b_,20,w=350,c=GREY)
-    s.t(64,634,'Riset nonkomersial dapat memperoleh izin spektrum tersendiri (Permenkominfo Nomor 7 Tahun 2021).',17,c=GREY)
-s.notes='[Albert] n78 TDD 3,5 GHz didukung SDR dan smartphone. Uji di dalam ruangan dengan Tx gain minimum dan atenuator 30 dB.'
+    for k,(a_,b_) in enumerate([('FR1 (sub-6 GHz)','Jangkauan luas, didukung sebagian besar smartphone 5G'),('FR2 (mmWave)','Kapasitas besar, jangkauan pendek, perangkat lebih mahal'),('Mid-band 3,5 GHz','Pita utama 5G di banyak negara')]):
+        x=64+k*400; s.l(x,514,x+352,514,BLUE if k==2 else INK,4 if k==2 else 2); s.t(x,528,a_,24,b=True,c=BLUE); s.t(x,566,b_,20,w=350,c=GREY)
+    s.t(64,640,'Sumber: 3GPP (2026e). Riset nonkomersial dapat memperoleh izin spektrum tersendiri (Permenkominfo Nomor 7 Tahun 2021).',16,c=GREY)
 
 # 20 virtualisasi
-s=new().head('BAB II · VIRTUALISASI','Core network dan server ukur berjalan di tiga VM')
+s=new().head('BAB II · VIRTUALISASI','Virtualisasi menjalankan beberapa server di satu mesin fisik')
 with s.g('tumpuk',64,180,760,470):
     for i,(a_,b_) in enumerate([('VM-1','Core network\ncontrol plane'),('VM-2','Core network\nuser plane (UPF)'),('VM-3','Server\npengukuran')]):
         x=64+i*256; s.r(x,190,240,150,BLUE); s.t(x+20,202,a_,28,b=True,c=WHITE); s.t(x+20,250,b_,21,c=WHITE)
         s.r(x,348,240,58,'#C9D4F8'); s.t(x+120,363,'Sistem operasi Linux',19,b=True,a='middle')
     s.r(64,414,752,76,PALE); s.t(440,436,'Hypervisor',22,b=True,a='middle')
     s.r(64,498,752,76,'#E3E7EE'); s.t(440,520,'Server fisik kampus',22,b=True,a='middle')
-    s.t(64,584,'Data center CVU, Kampus Sudirman',18,c=GREY); s.t(64,616,'Virtualisasi membagi satu server fisik menjadi beberapa mesin virtual yang terpisah.',19)
+    s.t(64,600,'Virtualisasi membagi satu server fisik menjadi beberapa mesin virtual yang terpisah.',19)
 with s.g('samping',872,180,344,470):
-    s.l(872,190,1216,190,BLUE,4); s.t(872,204,'Tiap VM',24,b=True); s.t(872,244,'2 vCore\n4 GB RAM\n30 GB penyimpanan',24,lh=1.5,c=BLUE,b=True)
-    s.l(872,388,1216,388,INK,2); s.t(872,402,'Kenapa radio tidak di VM?',24,b=True); s.t(872,444,'SDR harus terhubung langsung ke PC lewat USB 3.0 dan berada di lokasi pengujian, yaitu Kampus Bukit.',21,w=340,c=GREY)
+    s.l(872,190,1216,190,BLUE,4); s.t(872,204,'Keuntungan',24,b=True); s.t(872,244,'Hemat server fisik\nMudah dicadangkan\nFungsi saling terpisah',22,lh=1.55,c=BLUE,b=True)
+    s.l(872,388,1216,388,INK,2); s.t(872,402,'Kenapa radio tidak di VM?',24,b=True); s.t(872,444,'SDR harus terhubung langsung ke PC lewat USB dan berada di dekat lokasi pengujian.',21,w=340,c=GREY)
 s.notes='[Dipa] Core network dijalankan pada VM di VMware ESXi (Cisco HyperFlex) di data center CVU.'
 
 # 21 registrasi
@@ -110,22 +113,22 @@ with s.g('tahap',868,176,348,484):
 s.notes='[Dipa] Alur: permintaan registrasi, otentikasi 5G-AKA, security mode, registration accept, pembentukan PDU session, tunnel GTP-U. Waktu registrasi V1 diukur dari capture N2.'
 
 # 22 throughput
-s=new().head('BAB II · EVALUASI KINERJA','Target 30 Mbps realistis: jauh di bawah batas teori, dekat dengan hasil SDR sejenis')
+s=new().head('BAB II · EVALUASI KINERJA','Throughput 5G ditentukan lebar pita, modulasi, dan jumlah layer')
 with s.g('grafik',64,180,1152,310):
-    for i,(n,k,v,c_) in enumerate([('Batas teori','3GPP (2026h), 64-QAM, 1 layer',57.3,'#A9B8EC'),('Target kami','downlink',30,BLUE),('SDR sejenis','Stoian et al. (2026)',28,'#A9B8EC')]):
-        y=190+i*100; w=round(v*12); s.t(64,y+4,n,24,b=True,c=BLUE if v==30 else INK); s.t(64,y+40,k,17,c=GREY); s.r(320,y,w,68,c_); s.t(320+w+16,y+12,(str(v).replace('.',',') if v!=30 else '> 30')+' Mbps',30,b=True,c=BLUE if v==30 else INK)
+    for i,(n,k,v,c_) in enumerate([('Teori 64-QAM','20 MHz, 1 layer, 3GPP (2026h)',57.3,'#A9B8EC'),('Teori 256-QAM','20 MHz, 1 layer, 3GPP (2026h)',76.4,BLUE),('SDR sejenis','hasil ukur, Stoian et al. (2026)',28,'#A9B8EC')]):
+        y=190+i*100; w=round(v*9); s.t(64,y+4,n,24,b=True,c=INK); s.t(64,y+40,k,17,c=GREY); s.r(320,y,w,68,c_); s.t(320+w+16,y+12,str(v).replace('.',',')+' Mbps',30,b=True,c=INK)
     s.l(320,182,320,476,INK,2)
 with s.g('dasar',64,510,1152,150):
-    for i,(a_,b_) in enumerate([('20 MHz','lebar pita kanal yang kami pakai'),('70% downlink','porsi waktu untuk downlink'),('≥ 1,5 bit/s/Hz','target efisiensi spektral, teori ≈ 2,9')]):
+    for i,(a_,b_) in enumerate([('Lebar pita','kanal lebih lebar, throughput lebih besar'),('Modulasi','64-QAM 6 bit, 256-QAM 8 bit'),('Porsi downlink','TDD membagi waktu dengan uplink')]):
         x=64+i*400; s.l(x,514,x+352,514,INK,2); s.t(x,524,a_,28,b=True,c=BLUE); s.t(x,568,b_,20,w=360,c=GREY)
-    s.t(64,626,'Hasil tidak dibandingkan langsung dengan 5G komersial karena lebar pitanya hanya 20 MHz.',17,c=GREY)
+    s.t(64,632,'Efisiensi spektral = throughput ÷ lebar pita (bit/s/Hz). Contoh di atas memakai porsi downlink 70%.',17,c=GREY)
 s.notes='[Albert] Persamaan throughput 3GPP: 1 layer, 64-QAM (Qm 6), 51 RB, porsi downlink 0,7 → 57,3 Mbps; bila 256-QAM 76,4 Mbps. Tanpa faktor TDD: 81,9 dan 109,2 Mbps. Target 30 Mbps sekitar separuhnya, sejalan dengan B210 yang mencatat 28 Mbps.'
 
 bab('BAB III','Metode Pengerjaan','Bagaimana sistem dirancang, dibangun, dan diuji','[Dipa] Alur, rancangan, pengujian.')
 
 # 24 alur
 s=new().head('BAB III · ALUR PENGERJAAN','Pengerjaan dibagi menjadi enam fase berurutan')
-F=[('Identifikasi masalah','B-100'),('Studi literatur dan standar','Landasan dan target'),('Perancangan dan spesifikasi','B-200'),('Verifikasi perangkat','Laporan verifikasi'),('Implementasi bertahap','Sistem terintegrasi'),('Pengujian dan pelaporan','B-300, B-400, laporan')]
+F=[('Identifikasi masalah','Rumusan masalah'),('Studi literatur dan standar','Landasan dan target'),('Perancangan dan spesifikasi','Spesifikasi sistem'),('Verifikasi perangkat','Laporan verifikasi'),('Implementasi bertahap','Sistem terintegrasi'),('Pengujian dan pelaporan','Laporan akhir')]
 with s.g('fase',64,190,1152,290):
     s.l(96,240,1106,240,BLUE,4)
     for i,(a_,o) in enumerate(F):
@@ -149,6 +152,33 @@ with s.g('catatan',64,590,1152,70):
     s.r(64,590,1152,66,PALE); s.t(92,607,'PC di Kampus Bukit tersambung lewat **kabel LAN**, bukan Wi-Fi, agar hasil ukur 5G tidak terpengaruh.',21)
 s.notes='[Dipa] Dua lokasi: core di data center CVU Kampus Sudirman, radio di Kampus Bukit. Dua semester. Akses ke VM melalui jaringan kampus atau aplikasi akses jarak jauh.'
 
+# pemilihan komponen
+s=new().head('BAB III · PEMILIHAN KOMPONEN','Setiap komponen dipilih lewat matriks berbobot')
+K=[('Mode 5G','Standalone (SA)',380,[('NSA',290)]),('Core network','Open5GS',430,[('free5GC',370),('OAI CN5G',300)]),('RAN','srsRAN Project',445,[('OAI gNB',300)]),('Perangkat SDR','LibreSDR B220 Mini',485,[('USRP N310/N320',335),('RU komersial',195)]),('Spektrum','Pita n78',460,[('ISM',310),('n258',175)])]
+def sx(v): return 420+v/500*740
+with s.g('dot',64,160,1152,486):
+    for v in (100,200,300,400,500): s.l(sx(v),176,sx(v),616,LINE,1); s.t(sx(v),620,str(v),15,c=GREY,a='middle')
+    for i,(k,a_,v,alt) in enumerate(K):
+        y=218+i*86
+        if i<4: s.l(64,y+46,1216,y+46,LINE,1)
+        s.t(64,y-32,k,17,c=GREY); s.t(64,y-10,a_,24,b=True,c=BLUE)
+        s.l(sx(alt[-1][1]),y,sx(v),y,'#A9B8EC',3)
+        for n,av in alt: s.c(sx(av),y,9,WHITE,GREY,3); s.t(sx(av),y+12,f'{n} {av}',15 if n!='OAI CN5G' else 14,c=GREY,a='middle')
+        s.c(sx(v),y,17,BLUE); s.t(sx(v)+26,y-16,str(v),24,b=True,c=BLUE)
+with s.g('ket',64,648,1152,26): s.t(64,650,'Skor maksimum 500, penilaian tim dari studi literatur dan dokumentasi resmi tiap komponen.',15,c=GREY)
+s.notes='[Dipa] SA: seluruh prosedur 5G tanpa jangkar 4G. Open5GS: dokumentasi lengkap dan ringan. srsRAN: log jelas, YAML, dukungan UHD matang. LibreSDR: AD9361 sama dengan B210, harga jauh lebih rendah. n78: didukung SDR dan smartphone. Nilai adalah penilaian tim, dikonfirmasi pada B-200.'
+
+# SDR terpilih
+s=new().head('BAB III · PERANGKAT RADIO','LibreSDR B220 Mini: menjangkau n78, harga terjangkau')
+with s.g('foto',64,180,640,400):
+    s.im('libresdr.png',64,180,640,350); s.t(64,542,'LibreSDR B220 Mini. Sumber: LibreSDR (n.d.), Analog Devices (n.d.)',15,c=GREY)
+with s.g('spek',752,180,464,400):
+    for i,(a_,b_) in enumerate([('70 MHz – 6 GHz','rentang frekuensi, mencakup pita 5G n78'),('56 MHz','lebar pita maksimum, kami memakai 20 MHz'),('2 TX, 2 RX','dua kanal kirim dan dua kanal terima'),('USB 3.0','langsung tersambung ke PC lab')]):
+        y=182+i*98; s.l(752,y,1216,y,INK if i==0 else LINE,2); s.t(752,y+8,a_,32,b=True,c=BLUE); s.t(752,y+56,b_,19,c=GREY)
+with s.g('catatan',64,592,1152,70):
+    s.r(64,596,6,60,GOLD); s.t(88,596,'Rancangannya mengacu pada USRP B210 yang sudah banyak dipakai dalam penelitian.\nPerangkat diuji lebih dulu sebelum dipakai di jaringan.',20,lh=1.4)
+s.notes='[Albert] LibreSDR meniru desain USRP B210 dengan transceiver yang sama (AD9361). Belum ada datasheet resmi; sumber terdekat adalah panduan penjual. Image FPGA khusus B220 Mini dinamai usrp_b210_fpga.bin lalu dicek dengan uhd_usrp_probe. B210 Mini dan B220 Mini berbeda: XC7A100T + AD9363 vs XC7A200T + AD9361.'
+
 # 27 arsitektur
 s=new().head('BAB III · ARSITEKTUR SISTEM','Core network di data center CVU, radio di Kampus Bukit')
 with s.g('arsitektur',64,130,1152,540):
@@ -168,7 +198,7 @@ s.notes='[Dipa] Base station tidak di VM karena USB passthrough SDR terbatas, SD
 
 # 28 parameter
 s=new().head('BAB III · KONFIGURASI','Satu set parameter dipakai sama di semua komponen')
-s.tbl('param',72,170,[(260,'Parameter'),(400,'Nilai rencana')],[['Mode dan pita','Standalone, n78 TDD'],['Frekuensi tengah','3540 MHz'],['Bandwidth','20 MHz'],['Jarak subcarrier','30 kHz'],['Jumlah layer antena','1 (tanpa MIMO)'],['Kode jaringan (PLMN)','001/01, kode jaringan uji'],['Alamat IP perangkat','10.45.0.0/16']],20,62)
+s.tbl('param',72,170,[(260,'Parameter'),(400,'Nilai rencana')],[['Mode dan pita','Standalone, n78 TDD'],['Frekuensi tengah','3540 MHz'],['Bandwidth','20 MHz'],['Jarak subcarrier','30 kHz'],['Jumlah layer antena','1 (tanpa MIMO)'],['Kode jaringan (PLMN)','001/01, kode jaringan uji'],['Alamat IP perangkat','10.45.0.0/16'],['Spesifikasi tiap VM','2 vCore, 4 GB RAM, 30 GB']],20,56)
 with s.g('ue',800,176,416,440):
     s.l(800,206,1216,206,BLUE,4); s.t(800,220,'Perangkat uji (UE)',24,b=True)
     s.ic('device-mobile',796,264,56); s.t(864,262,'Smartphone 5G',24,b=True,c=BLUE); s.t(864,298,'yang mendukung pita n78 dan mode Standalone',20,w=350)
@@ -178,7 +208,7 @@ s.notes='[Albert] Satu parameter yang tidak cocok antarberkas adalah penyebab ga
 # 29 target
 s=new().head('BAB III · TARGET UNJUK KERJA','Target diturunkan dari teori dan implementasi sejenis')
 s.tbl('target',72,176,[(240,'Parameter'),(250,'Target'),(200,'Acuan teori'),(220,'Implementasi sejenis'),(226,'Wi-Fi kampus')],[['Throughput downlink','{{> 30 Mbps}}','57,3 Mbps','28 Mbps (B210)','9,33 Mbps (UDP)'],['Latensi segmen 5G (RTT)','{{< 35 ms}}','–','32,87 ms','rata-rata 49 ms, maks. 611 ms'],['Packet loss','{{< 0,1%}}','0,1% (acuan 3GPP)','–','0,036% (UDP)'],['Efisiensi spektral','{{≥ 1,5 bit/s/Hz}}','≈ 2,9 bit/s/Hz','≈ 1,4 bit/s/Hz (B210)','–']],22,94)
-with s.g('sumber',64,608,1152,56): s.t(64,612,'Sumber: 3GPP; Stoian et al. (2026); Zhou et al. (2025); pengukuran tim 21 Oktober 2026. Target waktu registrasi dan ketersediaan ditetapkan di B-200.',16,w=1150,c=GREY)
+with s.g('sumber',64,608,1152,56): s.t(64,612,'Sumber: 3GPP; Stoian et al. (2026); Zhou et al. (2025); pengukuran tim 21 Oktober 2026. Target waktu registrasi dan ketersediaan ditetapkan saat perancangan.',16,w=1150,c=GREY)
 s.notes='[Albert] Sample rate sekitar 23 Msps per kanal pada 20 MHz, jauh di bawah batas USB 3.0. Ketersediaan: 99% selama 24 jam = toleransi henti ±14,4 menit, interval cek 60 s → maksimal 14 kegagalan. Final di B-200.'
 
 # 30 variabel

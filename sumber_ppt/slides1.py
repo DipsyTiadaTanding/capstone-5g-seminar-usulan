@@ -52,7 +52,7 @@ for i,(f_,nm,nim,p1,p2) in enumerate(org):
 # 3 agenda
 s=new('toc').head('POKOK BAHASAN','Presentasi ini terbagi menjadi tiga bab'); s.notes='[Dipa] Sebutkan tiga bab secara singkat, lalu serahkan ke Wahyu untuk BAB I.'
 with s.g('daftar',64,170,1152,480):
-    for i,(n,j,t) in enumerate([('I','Pendahuluan','Latar belakang, rumusan masalah, tujuan, manfaat, dan batasan'),('II','Tinjauan Pustaka','Penelitian terdahulu dan landasan teori jaringan 5G'),('III','Metode Pengerjaan','Alur, rancangan sistem, pengujian, dan jadwal')]):
+    for i,(n,j,t) in enumerate([('I','Pendahuluan','Latar belakang, rumusan masalah, tujuan, manfaat, dan batasan'),('II','Tinjauan Pustaka','Penelitian terdahulu dan landasan teori jaringan 5G'),('III','Metode Pengerjaan','Alur, pemilihan komponen, rancangan sistem, pengujian, dan jadwal')]):
         y=180+i*156
         s.l(64,y,1216,y,INK if i==0 else LINE,2); s.t(64,y+32,'BAB '+n,38,c=BLUE,b=True)
         s.t(270,y+34,j,34,b=True); s.t(270,y+84,t,22,c=GREY)
@@ -72,7 +72,7 @@ with s.g('kuesioner',64,170,1152,410):
     s.t(1216,548,'1 ikon = 1 responden',15,c=GREY,a='end')
 with s.g('simpul',64,590,1152,76):
     s.t(64,592,'Akses ke jaringan 5G operator juga sulit, sehingga muncul {{skill gap}} antara lulusan dan kebutuhan industri.',21,w=1150)
-    s.t(64,636,'Kuesioner awal, 15 mahasiswa Teknik Elektro konsentrasi Telekomunikasi Multimedia angkatan 2023–2024, mulai 10 Oktober 2026. Konteks: Kizilkaya et al. (2021).',15,c=GREY)
+    s.t(64,636,'Kuesioner awal, 15 mahasiswa Teknik Elektro konsentrasi Telekomunikasi Multimedia angkatan 2023–2024, 10 Oktober 2026. Konteks: Kizilkaya et al. (2021).',15,c=GREY)
 s.notes='[Wahyu] Masalah utama: belum ada sistem 5G fisik untuk praktik registrasi, otentikasi, PDU session, dan pengukuran. Bacakan tiga angka kuesioner. 5G hanya dibahas di satu mata kuliah teoretis (Sistem Komunikasi Bergerak, 3 SKS) dan kuliah tamu.'
 
 # 7 LB3

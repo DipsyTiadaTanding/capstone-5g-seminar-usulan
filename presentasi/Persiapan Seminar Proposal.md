@@ -6,7 +6,7 @@ Jumat, 11 Desember 2026. Semua angka di sini diambil dari Usulan v19. Jangan men
 
 Berkas yang dipakai: **PPT Seminar Proposal Capstone FINAL.pptx** (36 slide).
 
-Batas waktu dari panitia belum diketahui. Rencana di bawah sekitar 18 menit. Bila batasnya 10 menit, lewati slide 2, 3, 7, 10, 12, 14, 15, 17, 18, 20, 21, 23, 25, 26, 28, 30, 32, 33, 34, sehingga tersisa sekitar 9 menit. Cara loncat saat presentasi: ketik nomor slide lalu Enter.
+Batas waktu dari panitia belum diketahui. Rencana di bawah sekitar 19 menit. Bila batasnya 10 menit, lewati slide 2, 3, 7, 10, 12, 14, 15, 17, 18, 20, 21, 23, 25, 26, 28, 30, 32, 34, 35, 36, sehingga tersisa sekitar 9 menit. Cara loncat saat presentasi: ketik nomor slide lalu Enter.
 
 | No | Slide | Pembicara | Waktu |
 |---|---|---|---|
@@ -36,17 +36,19 @@ Batas waktu dari panitia belum diketahui. Rencana di bawah sekitar 18 menit. Bil
 | 24 | Pembatas BAB III | Dipa | 0:05 |
 | 25 | Alur pengerjaan | Dipa | 0:35 |
 | 26 | Lokasi | Dipa | 0:25 |
-| 27 | Arsitektur sistem | Dipa | 0:50 |
-| 28 | Konfigurasi | Albert | 0:30 |
-| 29 | Target unjuk kerja | Albert | 0:40 |
-| 30 | Variabel uji | Albert | 0:20 |
-| 31 | Rencana pengujian | Albert | 0:45 |
-| 32 | Risiko | Dipa | 0:35 |
-| 33 | Anggaran | Dipa | 0:25 |
-| 34 | Jadwal | Dipa | 0:20 |
-| 35 | Penutup | Dipa | 0:15 |
+| 27 | Pemilihan komponen | Dipa | 0:40 |
+| 28 | Perangkat radio | Albert | 0:30 |
+| 29 | Arsitektur sistem | Dipa | 0:50 |
+| 30 | Konfigurasi | Albert | 0:30 |
+| 31 | Target unjuk kerja | Albert | 0:40 |
+| 32 | Variabel uji | Albert | 0:20 |
+| 33 | Rencana pengujian | Albert | 0:45 |
+| 34 | Risiko | Dipa | 0:35 |
+| 35 | Anggaran | Dipa | 0:25 |
+| 36 | Jadwal | Dipa | 0:20 |
+| 37 | Penutup | Dipa | 0:15 |
 
-Perkiraan total: Dipa 6:55, Wahyu 6:20, Albert 4:40.
+Perkiraan total: Dipa 7:35, Wahyu 6:20, Albert 5:10.
 
 ## 2. Aturan menjawab
 
@@ -55,7 +57,7 @@ Perkiraan total: Dipa 6:55, Wahyu 6:20, Albert 4:40.
   - **Wahyu:** latar belakang, Wi-Fi, user plane/UPF.
   - **Albert:** radio, SDR, konfigurasi sel, perhitungan, pengujian.
 - Jawab singkat dulu dalam satu kalimat, lalu alasan, lalu rujukan ke bab laporan bila ada.
-- Bila belum tahu, katakan jujur: "Itu belum kami uji, akan kami pastikan pada fase verifikasi / B-200." Jangan mengarang angka.
+- Bila belum tahu, katakan jujur: "Itu belum kami uji, akan kami pastikan pada fase verifikasi." Jangan mengarang angka.
 - Saran penguji dicatat oleh satu orang, yaitu Wahyu, beserta nama penguji dan halaman laporan.
 
 ## 3. Pertanyaan yang mungkin muncul
@@ -98,10 +100,10 @@ Popa et al. (2026) sudah membuktikan bahwa 5G SA open-source bisa berjalan. Yang
 SA menampilkan seluruh prosedur 5G tanpa jangkar 4G. NSA butuh eNB dan EPC 4G tambahan, jadi lebih mahal dan lebih rumit. Skor matriks: SA 380 dan NSA 290.
 
 **Kenapa Open5GS, bukan free5GC atau OAI CN5G?**
-Open5GS dokumentasinya lengkap dan ringan untuk VM 2 vCore/4 GB, dengan skor 430. Penilaian matriks berasal dari studi literatur dan dokumentasi resmi, dan akan dikonfirmasi bersama pembimbing pada B-200.
+Open5GS dokumentasinya lengkap dan ringan untuk VM 2 vCore/4 GB, dengan skor 430. Penilaian matriks berasal dari studi literatur dan dokumentasi resmi, dan akan dikonfirmasi bersama pembimbing saat perancangan.
 
 **Bagaimana nilai matriks keputusan ditentukan? Bukankah subjektif?**
-Ya, nilai itu penilaian tim. Bobot dan kriteria ditulis terbuka di laporan supaya bisa dikritik dan dikoreksi. Hasil akhirnya dikonfirmasi bersama pembimbing pada B-200.
+Ya, nilai itu penilaian tim. Bobot dan kriteria ditulis terbuka di laporan supaya bisa dikritik dan dikoreksi. Hasil akhirnya dikonfirmasi bersama pembimbing saat perancangan.
 
 **Kenapa base station tidak ditaruh di VM saja?**
 Ada tiga alasan:
@@ -194,9 +196,9 @@ Dari pembanding Split-8 n78 20 MHz sebesar 32,87 ms. Yang diukur adalah RTT segm
 **Kenapa hasil tidak dibandingkan langsung dengan 5G operator?**
 Lebar pita kami hanya 20 MHz, jadi hasil juga dilaporkan sebagai efisiensi spektral (bit/s/Hz) supaya adil.
 
-**Target V1 dan V7 kok "ditetapkan pada B-200"?**
-- V1 (waktu registrasi) belum punya pembanding yang setara, sehingga targetnya ditetapkan di B-200.
-- V7: rencana awalnya ketersediaan 99% selama 24 jam, yaitu toleransi henti sekitar 14,4 menit. Angka final ditetapkan di B-200.
+**Target V1 dan V7 kok "ditetapkan saat perancangan"?**
+- V1 (waktu registrasi) belum punya pembanding yang setara, sehingga targetnya ditetapkan saat perancangan.
+- V7: rencana awalnya ketersediaan 99% selama 24 jam, yaitu toleransi henti sekitar 14,4 menit. Angka final ditetapkan saat perancangan.
 
 ## 4. Persiapan terakhir
 
@@ -277,22 +279,22 @@ Ada dua jenis 5G. NSA masih menumpang core 4G. SA memakai core 5G sendiri, jadi 
 Core network adalah pusat kendali jaringan seluler: menentukan siapa yang boleh terhubung, membuat sesi data, dan meneruskan data ke internet. Di 5G tugasnya dibagi ke beberapa fungsi. Yang utama ada tiga: AMF untuk registrasi, SMF untuk membuat sesi data, dan UPF untuk meneruskan data. Sisanya mendukung otentikasi, data pelanggan, dan direktori fungsi.
 
 **Slide 18, Base station (gNB) (Albert)**
-Base station menghubungkan smartphone ke core network dan mengatur jadwal pengiriman data. Kami memakai jarak subcarrier 30 kHz, sehingga pada 20 MHz tersedia 51 resource block. Downlink dan uplink bergantian di kanal yang sama, dengan porsi downlink lebih besar.
+Base station menghubungkan smartphone ke core network dan mengatur jadwal pengiriman data. Contohnya, dengan jarak subcarrier 30 kHz, kanal 20 MHz berisi 51 resource block. Downlink dan uplink bergantian di kanal yang sama, dengan porsi downlink lebih besar.
 
 **Slide 19, SDR (Albert)**
-SDR adalah radio yang fungsinya diatur lewat perangkat lunak. Kami memakai SDR USB karena mencakup pita 5G n78 dan harganya terjangkau. SDR sejenis sudah banyak dipakai dalam penelitian. Perangkat kami uji dulu sebelum dipakai.
+SDR adalah radio yang fungsinya diatur lewat software. Perangkat kerasnya hanya mengubah sinyal radio menjadi data digital, lalu seluruh pengolahan 5G dikerjakan software di PC. Karena itu satu perangkat bisa dipakai di banyak pita dan biayanya terjangkau untuk riset.
 
 **Slide 20, Spektrum (Albert)**
-Kami memakai pita n78 di sekitar 3,5 GHz, tepatnya 3540 MHz dengan lebar 20 MHz. Pita ini masuk jangkauan SDR dan didukung smartphone 5G. Pengujian di dalam ruangan dengan daya rendah, dan izinnya dikonfirmasi bersama pembimbing sebelum memancar.
+Frekuensi 5G dibagi dua. FR1 di bawah sekitar 7 GHz, jangkauannya luas dan didukung kebanyakan smartphone. FR2 atau mmWave di atas 24 GHz, kapasitasnya besar tetapi jangkauannya pendek. Di antaranya, pita mid-band sekitar 3,5 GHz menjadi pita utama 5G di banyak negara. Untuk riset nonkomersial, izin spektrum bisa diajukan tersendiri.
 
 **Slide 21, Virtualisasi (Dipa)**
-Core network dan server ukur berjalan di tiga mesin virtual pada server kampus di data center CVU. Radionya tidak di VM karena SDR harus tersambung langsung ke PC lewat USB di lokasi uji.
+Virtualisasi membagi satu server fisik menjadi beberapa mesin virtual. Core network dan server ukur bisa dijalankan di VM, sehingga hemat perangkat keras dan mudah dicadangkan. Radio tidak bisa di VM karena SDR harus tersambung langsung ke PC lewat USB.
 
 **Slide 22, Registrasi dan sesi data (Dipa)**
 Ada tiga tahap sampai smartphone terhubung. Pertama registrasi: smartphone minta masuk. Kedua otentikasi: core network mengecek kartu SIM, dan kartu SIM juga mengecek jaringannya. Ketiga PDU session: jalur data dibuka, barulah internet jalan. Proses inilah yang tidak ada di Wi-Fi.
 
 **Slide 23, Evaluasi kinerja (Albert)**
-Secara teori, 20 MHz dengan satu antena bisa mencapai 57,3 Mbps. Target kami lebih dari 30 Mbps, sekitar separuhnya, karena SDR sejenis pada penelitian Stoian dkk. (2026) mencatat rata-rata 28 Mbps. Artinya target ini realistis tetapi belum tentu tercapai.
+Throughput 5G dipengaruhi lebar pita, modulasi, dan jumlah layer. Secara teori, kanal 20 MHz dengan satu antena mencapai 57,3 Mbps pada 64-QAM dan 76,4 Mbps pada 256-QAM. Hasil ukur nyata dengan SDR sejenis lebih rendah, sekitar 28 Mbps (Stoian dkk., 2026).
 
 **Slide 24, Pembatas BAB III (Dipa)**
 Langsung lanjut ke alur pengerjaan.
@@ -303,29 +305,35 @@ Ada enam fase berurutan. Di fase implementasi, kami mulai dari core network, lal
 **Slide 26, Lokasi (Dipa)**
 Dua lokasi: radio di Lab Kampus Bukit, core network di data center CVU Kampus Sudirman. PC di Bukit memakai kabel LAN supaya hasilnya tidak terpengaruh Wi-Fi.
 
-**Slide 27, Arsitektur sistem (Dipa)**
+**Slide 27, Pemilihan komponen (Dipa)**
+Setiap komponen kami pilih dengan matriks berbobot dari studi literatur dan dokumentasi resmi. Hasilnya: 5G Standalone, Open5GS untuk core network, srsRAN Project untuk base station, LibreSDR B220 Mini untuk radio, dan pita n78. Titik abu-abu adalah alternatif yang nilainya lebih rendah.
+
+**Slide 28, Perangkat radio (Albert)**
+SDR yang kami pakai adalah LibreSDR B220 Mini. Rentangnya 70 MHz sampai 6 GHz, jadi mencakup n78. Rancangannya mengacu pada USRP B210 yang sudah banyak dipakai dalam penelitian, dengan harga jauh lebih rendah. Perangkat kami uji dulu sebelum dipakai.
+
+**Slide 29, Arsitektur sistem (Dipa)**
 Ini rancangan lengkapnya. Smartphone terhubung lewat radio ke LibreSDR B220 Mini, lalu ke PC base station yang menjalankan srsRAN di Bukit. Core network memakai Open5GS. Sinyal kontrol dikirim ke VM-1, data pengguna dikirim ke VM-2 lalu ke internet. VM-3 untuk mengukur.
 
-**Slide 28, Konfigurasi (Albert)**
-Parameter ini harus sama di core network dan base station. Kalau satu saja berbeda, smartphone gagal tersambung. Perangkat ujinya smartphone yang mendukung 5G Standalone di pita n78. Cadangannya modem 5G atau simulator.
+**Slide 30, Konfigurasi (Albert)**
+Parameter ini harus sama di core network dan base station. Kalau satu saja berbeda, smartphone gagal tersambung. Perangkat ujinya smartphone yang mendukung 5G Standalone di pita n78. Cadangannya modem 5G atau simulator. Tiap VM memakai 2 vCore, 4 GB RAM, dan 30 GB penyimpanan.
 
-**Slide 29, Target unjuk kerja (Albert)**
-Ada empat target utama: throughput di atas 30 Mbps, latensi di bawah 35 milidetik, packet loss di bawah 0,1 persen, dan efisiensi spektral minimal 1,5. Angkanya diambil dari teori dan penelitian sejenis. Acuan 0,1 persen dari 3GPP hanya sebagai pembanding kasar.
+**Slide 31, Target unjuk kerja (Albert)**
+Ada empat target utama: throughput di atas 30 Mbps, latensi di bawah 35 milidetik, packet loss di bawah 0,1 persen, dan efisiensi spektral minimal 1,5. Angkanya diambil dari teori dan penelitian sejenis. Target throughput 30 Mbps sekitar separuh batas teori, dekat dengan hasil SDR sejenis 28 Mbps. Acuan 0,1 persen dari 3GPP hanya sebagai pembanding kasar.
 
-**Slide 30, Variabel uji (Albert)**
+**Slide 32, Variabel uji (Albert)**
 Yang kami ubah, misalnya protokol dan jumlah perangkat. Yang kami amati, misalnya throughput dan latensi. Yang dijaga tetap, misalnya frekuensi dan bandwidth.
 
-**Slide 31, Rencana pengujian (Albert)**
+**Slide 33, Rencana pengujian (Albert)**
 Ada delapan pengujian, dimulai dari yang tanpa radio. Pengujian terakhir membandingkan dengan Wi-Fi di lokasi, perangkat, dan server yang sama. Target V1 dan V7 ditetapkan saat perancangan karena belum ada acuan yang sebanding.
 
-**Slide 32, Risiko (Dipa)**
+**Slide 34, Risiko (Dipa)**
 Kami sudah menyiapkan mitigasi lima risiko utama. Yang paling penting, core network tetap bisa dikerjakan dengan simulator walaupun radio atau kartu SIM terlambat.
 
-**Slide 33, Anggaran (Dipa)**
+**Slide 35, Anggaran (Dipa)**
 Total biaya Rp7.792.461. Bagian terbesar untuk SDR, lalu kartu SIM yang bisa diprogram. VM, PC lab, smartphone, dan perangkat lunak memakai aset kampus. Sumber dananya Hibah Penelitian Fundamental Unud.
 
-**Slide 34, Jadwal (Dipa)**
+**Slide 36, Jadwal (Dipa)**
 Pengerjaan direncanakan 27 minggu dalam dua semester. Warna biru tua adalah tahap implementasi.
 
-**Slide 35, Penutup (Dipa)**
+**Slide 37, Penutup (Dipa)**
 Sekian presentasi kami. Kami mohon masukan dan arahan Bapak/Ibu. Pembagian menjawab: Dipa untuk core network, Wahyu untuk latar belakang dan user plane, Albert untuk radio dan pengujian.
