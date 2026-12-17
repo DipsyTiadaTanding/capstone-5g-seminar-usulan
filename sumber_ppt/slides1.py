@@ -171,7 +171,7 @@ bab('BAB II','Tinjauan Pustaka','Apa yang sudah terbukti, dan teori yang kami pa
 # 14
 s=new().head('BAB II · TINJAUAN MUTAKHIR','Penelitian terdahulu belum memenuhi semua kebutuhan kami')
 Y='✓'; N='–'
-s.tbl('tabel',72,130,[(246,'Penelitian'),(262,'Sistem yang diteliti'),(60,'Mode','middle'),(110,'Radio fisik','middle'),(110,'Smartphone','middle'),(144,'Skala kampus','middle'),(204,'Keterbatasan')],[
+s.tbl('tabel',72,130,[(246,'Penelitian'),(262,'Sistem yang diteliti'),(60,'Mode','middle'),(110,'Radio fisik','middle'),(110,'Smartphone','middle'),(144,'Skala kampus','middle'),(204,'Keterbatasan / Pembeda')],[
 ['Ferguson et al. (2025)','Core dan RAN open-source, radio komersial','SA',Y,Y,Y,'Radio kelas komersial'],
 ['Popa et al. (2026)','Core dan RAN open-source, SDR kelas atas','SA',Y,N,N,'SDR kelas atas'],
 ['Nurakhov & Marlambekov (2025)','Core dan RAN open-source, tanpa radio','SA',N,N,N,'Radio hanya diemulasi'],

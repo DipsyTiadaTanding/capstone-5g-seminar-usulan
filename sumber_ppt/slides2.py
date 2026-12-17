@@ -149,7 +149,7 @@ s=new().head('BAB III · LOKASI','Pengerjaan berlangsung di dua kampus yang terh
 with s.g('foto',64,180,560,370):
     s.im('lab.jpg',64,180,560,314); s.t(64,506,'Laboratorium Sistem Komunikasi, Kampus Bukit Jimbaran',17,c=GREY)
 with s.g('lok',672,180,544,380):
-    for i,(ik,a_,b_) in enumerate([('cell-tower','Kampus Bukit Jimbaran','Radio: PC Linux dan LibreSDR B220 Mini, sekaligus lokasi pembanding Wi-Fi'),('hard-drives','Kampus Sudirman, data center CVU','Core network dan server ukur: 3 VM di VMware ESXi')]):
+    for i,(ik,a_,b_) in enumerate([('cell-tower','Kampus Bukit Jimbaran','Radio: PC Linux dan perangkat SDR, sekaligus lokasi pembanding Wi-Fi'),('hard-drives','Kampus Sudirman, data center CVU','Core network dan server ukur: 3 VM di VMware ESXi')]):
         y=182+i*172; s.l(672,y,1216,y,BLUE,4); s.ic(ik,672,y+26,64); s.t(756,y+22,a_,25,b=True); s.t(756,y+62,b_,21,w=440,c=GREY)
 with s.g('catatan',64,590,1152,70):
     s.r(64,590,1152,66,PALE); s.t(92,607,'PC di Kampus Bukit tersambung lewat **kabel LAN**, bukan Wi-Fi, agar hasil ukur 5G tidak terpengaruh.',21)
@@ -157,7 +157,7 @@ s.notes='[Dipa] Dua lokasi: core di data center CVU Kampus Sudirman, radio di Ka
 
 # pemilihan komponen
 s=new().head('BAB III · PEMILIHAN KOMPONEN','Setiap komponen dipilih lewat matriks berbobot')
-K=[('Mode 5G','Standalone (SA)',380,[('NSA',290)]),('Core network','Open5GS',430,[('free5GC',370),('OAI CN5G',300)]),('RAN','srsRAN Project',445,[('OAI gNB',300)]),('Perangkat SDR','LibreSDR B220 Mini',485,[('USRP N310/N320',335),('RU komersial',195)]),('Spektrum','Pita n78',460,[('ISM',310),('n258',175)])]
+K=[('Mode 5G','Standalone (SA)',390,[('NSA',280)]),('Core network','Open5GS',430,[('free5GC',370),('OAI CN5G',300)]),('RAN','srsRAN Project',445,[('OAI gNB',300)]),('Perangkat SDR','LibreSDR B220 Mini',485,[('USRP N310/N320',335),('RU komersial',195)]),('Spektrum','Pita n78',460,[('ISM',310),('n258',175)])]
 def sx(v): return 420+v/500*740
 with s.g('dot',64,160,1152,486):
     for v in (100,200,300,400,500): s.l(sx(v),176,sx(v),616,LINE,1); s.t(sx(v),620,str(v),15,c=GREY,a='middle')
@@ -191,12 +191,12 @@ with s.g('arsitektur',64,130,1152,540):
     for x,a_,b_ in [(110,'VM-1  Control plane','Open5GS, data pelanggan'),(510,'VM-2  User plane','UPF, jalur ke internet'),(910,'VM-3  Server ukur','uji kecepatan, monitoring')]: box(s,x,270,260,110,a_,b_,f=BLUE,c=WHITE)
     for x,a_,b_ in [(110,'PC gNB','srsRAN di Ubuntu'),(510,'LibreSDR B220 Mini','radio n78, 20 MHz'),(910,'Smartphone 5G','SIM terprogram')]: box(s,x,520,260,104,a_,b_)
     s.l(640,268,640,192,BLUE,3,both=True); s.t(1196,428,'jaringan kampus (kabel LAN)',17,c=GREY,a='end'); s.t(656,222,'N6',17,b=True,c=BLUE)
-    s.l(372,325,508,325,BLUE,3,both=True); s.t(440,294,'N4 kontrol',16,b=True,c=BLUE,a='middle')
+    s.l(372,325,508,325,BLUE,3,both=True); s.t(440,290,'N4 kontrol',16,b=True,c=BLUE,a='middle'); s.t(440,308,'PFCP · UDP 8805',12,c=GREY,a='middle')
     s.l(772,325,908,325,BLUE,3,both=True); s.t(840,294,'N6',16,b=True,c=BLUE,a='middle')
-    s.l(200,382,200,518,BLUE,3,both=True); s.t(212,414,'N2 sinyal kontrol',17,b=True,c=BLUE)
-    s.l(330,518,600,384,BLUE,3,both=True); s.t(500,440,'N3 data pengguna',17,b=True,c=BLUE)
+    s.l(200,382,200,518,BLUE,3,both=True); s.t(212,410,'N2 sinyal kontrol',17,b=True,c=BLUE); s.t(212,430,'NGAP · SCTP 38412',12,c=GREY)
+    s.l(330,518,600,384,BLUE,3,both=True); s.t(500,436,'N3 data pengguna',17,b=True,c=BLUE); s.t(500,456,'GTP-U · UDP 2152',12,c=GREY)
     s.l(372,572,508,572,BLUE,3,both=True); s.t(440,541,'USB 3.0',16,b=True,c=BLUE,a='middle')
-    s.l(772,572,908,572,BLUE,3,both=True,dash='8,4'); s.t(840,541,'radio n78',16,b=True,c=BLUE,a='middle')
+    s.l(772,572,908,572,BLUE,3,both=True,dash='8,4'); s.t(840,541,'radio n78',16,b=True,c=BLUE,a='middle'); s.t(840,582,'+ atenuator 30 dB',11,c=GREY,a='middle'); s.t(840,596,'(bila perlu)',11,c=GREY,a='middle')
 s.notes='[Dipa] Base station tidak di VM karena USB passthrough SDR terbatas, SDR harus dekat pengguna, dan sample mentah butuh 550–740 Mbps per arah dengan waktu ketat. Penambahan sumber daya VM dan pembukaan port diajukan resmi lewat prodi ke Direktorat Transformasi Digital.'
 
 # 28 parameter
@@ -211,7 +211,7 @@ s.notes='[Albert] Satu parameter yang tidak cocok antarberkas adalah penyebab ga
 # 29 target
 s=new().head('BAB III · TARGET UNJUK KERJA','Target diturunkan dari teori dan implementasi sejenis')
 s.tbl('target',72,176,[(240,'Parameter'),(250,'Target'),(200,'Acuan teori'),(220,'Implementasi sejenis'),(226,'Wi-Fi kampus')],[['Throughput downlink','{{> 30 Mbps}}','57,3 Mbps','28 Mbps (B210)','9,33 Mbps (UDP)'],['Latensi segmen 5G (RTT)','{{< 35 ms}}','–','32,87 ms','rata-rata 49 ms, maks. 611 ms'],['Packet loss','{{< 0,1%}}','0,1% (acuan 3GPP)','–','0,036% (UDP)'],['Efisiensi spektral','{{≥ 1,5 bit/s/Hz}}','≈ 2,9 bit/s/Hz','≈ 1,4 bit/s/Hz (B210)','–']],22,94)
-with s.g('sumber',64,608,1152,56): s.t(64,612,'Sumber: 3GPP; Stoian et al. (2026); Zhou et al. (2025); pengukuran tim 21 Oktober 2026. Target waktu registrasi dan ketersediaan ditetapkan saat perancangan.',16,w=1150,c=GREY)
+with s.g('sumber',64,608,1152,56): s.t(64,604,'RTT segmen 5G ≈ RTT total (UE ke VM-3) − RTT jalur LAN antarkampus (PC gNB ke VM-3).',16,b=True); s.t(64,628,'Sumber: 3GPP; Stoian et al. (2026); Zhou et al. (2025); pengukuran tim 21 Oktober 2026. Target waktu registrasi dan ketersediaan ditetapkan saat perancangan.',14,w=1150,c=GREY)
 s.notes='[Albert] Sample rate sekitar 23 Msps per kanal pada 20 MHz, jauh di bawah batas USB 3.0. Ketersediaan: 99% selama 24 jam = toleransi henti ±14,4 menit, interval cek 60 s → maksimal 14 kegagalan. Final di B-200.'
 
 # 30 variabel
@@ -223,19 +223,19 @@ s.notes='[Albert] Variabel bebas diatur, terikat diamati, kontrol dijaga tetap d
 
 # 31 pengujian
 s=new().head('BAB III · RENCANA PENGUJIAN','Delapan pengujian memvalidasi sistem terhadap target')
-s.tbl('uji',72,130,[(80,'Kode'),(350,'Pengujian'),(424,'Target'),(286,'Pengulangan')],[['V1','Waktu registrasi','Ditetapkan saat perancangan','10 kali'],['V2','Throughput dan efisiensi spektral','> 30 Mbps dan ≥ 1,5 bit/s/Hz','5 kali per konfigurasi'],['V3','Latensi segmen 5G (RTT)','Rata-rata < 35 ms','1.000 paket × 3 sesi'],['V4','Packet loss','< 0,1%','10.000 paket'],['V5','Perangkat simultan','Semua registrasi dan mengirim data','3 kali'],['V6','Otentikasi dan kerahasiaan','Semua berhasil, identitas tidak terbaca','20 percobaan, 3 tangkapan data'],['V7','Ketersediaan layanan','Ditetapkan saat perancangan','24 jam'],['V8','Perbandingan dengan Wi-Fi','Unjuk kerja 5G lebih baik','3 sesi per jaringan']],20,60)
+s.tbl('uji',72,130,[(80,'Kode'),(350,'Pengujian'),(424,'Target'),(286,'Pengulangan')],[['V1','Waktu registrasi','Ditetapkan saat perancangan','10 kali'],['V2','Throughput dan efisiensi spektral','> 30 Mbps dan ≥ 1,5 bit/s/Hz','5 kali per konfigurasi'],['V3','Latensi segmen 5G (RTT)','Rata-rata < 35 ms','1.000 paket × 3 sesi'],['V4','Packet loss','< 0,1%','10.000 paket'],['V5','Perangkat simultan','Semua registrasi dan mengirim data','3 kali'],['V6','Otentikasi dan kerahasiaan','Semua berhasil, identitas tidak terbaca','20 percobaan, 3 tangkapan data'],['V7','Ketersediaan layanan','Ditetapkan saat perancangan','24 jam'],['V8','Perbandingan dengan Wi-Fi','Lebih konsisten pada kondisi setara','3 sesi per jaringan']],20,60)
 s.notes='[Albert] Urutan: jalur tanpa radio (UERANSIM), user plane, radio, lalu ketersediaan dan perbandingan Wi-Fi. Perbandingan Wi-Fi memakai server VM-3, lokasi, perangkat, dan waktu yang sama.'
 
 # 32 risiko
 s=new().head('BAB III · RISIKO','Lima risiko utama sudah punya rencana mitigasi')
-s.tbl('risiko',72,130,[(440,'Risiko'),(700,'Mitigasi')],[['Port antarkampus tertutup','Surat resmi ke Direktorat Transformasi Digital, lalu uji port'],['Smartphone tidak tersambung','Modem 5G atau simulator UERANSIM sebagai cadangan'],['Frekuensi SDR kurang akurat','Uji dulu, tambah sumber clock eksternal bila diperlukan'],['Kartu SIM terlambat datang','Core network diuji lebih dulu dengan simulator UERANSIM'],['Izin pita 3,5 GHz','Uji dalam ruangan, daya rendah, dikonfirmasi ke pembimbing']],21,78)
+s.tbl('risiko',72,130,[(440,'Risiko'),(700,'Mitigasi')],[['Port antarkampus tertutup','Surat resmi ke Direktorat Transformasi Digital, lalu uji port'],['Smartphone tidak tersambung','Modem 5G atau simulator UERANSIM sebagai cadangan'],['Frekuensi SDR kurang akurat','Uji dulu, tambah sumber clock eksternal bila diperlukan'],['SDR terlambat datang','Core network diuji lebih dulu dengan simulator UERANSIM'],['Izin pita 3,5 GHz','Uji dalam ruangan, daya rendah, dikonfirmasi ke pembimbing']],21,78)
 with s.g('aman',64,580,1152,80):
     s.r(64,580,1152,76,PALE); s.ic('shield-check',88,596,44); s.t(150,588,'**Keandalan:** layanan dirancang pulih otomatis dan dipantau berkala.\n**Keamanan:** data rahasia kartu SIM disimpan terpisah dan tidak dipublikasikan.',19,lh=1.5)
 s.notes='[Dipa] Status saat ini: VM dapat dijangkau dari Wi-Fi kampus (ping 0% hilang, port 22 terbuka, 2 Desember 2026); login SSH dan port 38412/2152 belum diuji. Jangan klaim sistem sudah berjalan.'
 
 # RAB
 s=new().head('BAB III · ANGGARAN','Total biaya Rp7.792.461, sebagian besar untuk SDR')
-R=[('LibreSDR B220 Mini',5400000),('Kartu SIM sysmoISIM-SJA5 (10 kartu)',1856400),('Kabel koaksial RG316 (isi 5)',317950),('Atenuator VAT-30+ 30 dB',218111)]
+R=[('LibreSDR B220 Mini',5400000),('Kartu SIM sysmoISIM-SJA5 (10 kartu, sudah tersedia)',1856400),('Kabel koaksial RG316 (isi 5)',317950),('Atenuator VAT-30+ 30 dB',218111)]
 assert sum(v for _,v in R)==7792461
 with s.g('rab',64,170,760,490):
     for i,(n,v) in enumerate(R):
@@ -259,6 +259,7 @@ with s.g('gantt',64,130,1152,530):
         y=182+i*52
         if i: s.l(64,y-7,x0+27*u,y-7,LINE,1)
         s.t(64,y+4,k,20,b=True,c=BLUE); s.t(110,y+4,n,20); s.r(x0+m*u,y,d*u,38,BLUE if k[0]=='5' else '#A9B8EC'); s.t(x0+m*u+d*u/2,y+6,str(d),17,b=True,c=WHITE if k[0]=='5' else INK,a='middle'); m+=d
+    s.t(64,644,'**Mitigasi jadwal:** kartu SIM sudah tersedia; pemesanan SDR diproses awal agar paralel dengan implementasi VM-1 dan VM-2.',16)
 s.notes='[Dipa] Core dan user plane dikerjakan tanpa menunggu radio, sehingga keterlambatan atenuator, kabel, atau kartu SIM tidak menghentikan pekerjaan.'
 
 # 35 penutup
